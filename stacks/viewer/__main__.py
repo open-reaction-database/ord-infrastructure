@@ -30,8 +30,8 @@ from ord_infrastructure.shared import make_web_service
 # artifacts revision must hold a build that ord-app's pinned ord-schema and RDKit read,
 # and the sources revision must mirror the ord-data commit that build names. Changing
 # them is what promotes a new build to serve traffic.
-ARTIFACTS_REVISION = "297f7e559c18c7e37e62d12d4720237847db53ab"
-SOURCES_REVISION = "46980f8cb68aa43ed9707edec319d4eac5a2bfed"
+ARTIFACTS_REVISION = "341843a5b23f68c8250f494a0998367f6f0885a6"
+SOURCES_REVISION = "69a17d69acd264c1ccde52c1a86ef7689c43a7c2"
 
 # Under /app, which the image's user owns.
 CORPUS_DIR = "/app/corpus"
