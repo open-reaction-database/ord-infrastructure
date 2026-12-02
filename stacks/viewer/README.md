@@ -11,7 +11,7 @@ The viewer needs no database. Each task fetches its corpus from Hugging Face whe
 
 Both are commits, set in `__main__.py`, so every task serves the same corpus. To serve a new build, set both in one PR: the artifacts revision must hold a build that ord-app's pinned ord-schema and RDKit read, and the sources revision must mirror the ord-data commit the build was derived from, which its upload's commit message names. A pair that does not match fails the task at startup. The deploy workflow runs ord-app's preflight (`python -m ord_viewer.preflight`) on the pins first, with the ord-schema and RDKit the image installs, so a pair the new image cannot start on fails the run before anything is deployed; [`ord_infrastructure/pins.py`](../../ord_infrastructure/pins.py) reads them from `__main__.py` for it.
 
-The revisions in place are ord-artifacts `341843a`, holding the build derived from ord-data `398d734` at artifact schema version 1 under RDKit 2026.09.3, and the mirror of ord-data `398d734`. They fetch 3.0 GiB of artifacts and 1.2 GiB of sources holding 94 datasets and 2,429,275 reactions (the Hub's listings and the projections' footers at those commits, 2026-11-30).
+The revisions in place are ord-artifacts `50398a9`, holding the build derived from ord-data `398d734` by ord-schema 0.10.1 at artifact schema version 1 under RDKit 2026.09.3, and the mirror of ord-data `398d734`. They fetch 3.0 GiB of artifacts and 1.2 GiB of sources holding 94 datasets and 2,429,275 reactions (the Hub's listings and the projections' footers at those commits, 2026-12-01).
 
 ## Sizing
 
