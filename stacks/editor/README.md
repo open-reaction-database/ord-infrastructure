@@ -29,7 +29,7 @@ Both stacks run the defaults in `__main__.py`, 1 vCPU and 4 GB.
 
 | Setting | Value | Why |
 |---|---|---|
-| CPU | 1 vCPU | From 2026-11-07 to 2026-12-11, prod's task, then 2 vCPU, averaged 0.25 % of its CPU (ECS's `CPUUtilization`). Its busiest minutes were task starts, at up to 35 %; the busiest from use, two dataset uploads of about 11,100 and 3,400 reactions and their validation, reached 17.7 %. No minute held a full core, which reads 50 % at 2 vCPU. |
+| CPU | 1 vCPU | From 2026-11-07 to 2026-12-11, prod's 2 vCPU task averaged 0.25 % of its CPU (ECS's `CPUUtilization`). Its busiest minutes were task starts, at up to 35 %; the busiest from use, two dataset uploads of about 11,100 and 3,400 reactions and their validation, reached 17.7 %. No minute held a full core, which reads 50 % at 2 vCPU. |
 | Memory | 4 GB | Over the same period the task used at most 546 MiB. In early October 2026, uploading a 50,688-reaction dataset twice and downloading it in every format while it validated peaked at 1.9 GiB ([#51](https://github.com/open-reaction-database/ord-infrastructure/pull/51)). |
 
 Size up to 2 vCPU, which Fargate pairs with 4 GB or more, when `CPUUtilization` holds
