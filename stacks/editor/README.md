@@ -23,6 +23,21 @@ them as build arguments, which the UI compiles into its bundle, and the task rec
 them as environment for the backend's token checks. A checkout of ord-app therefore
 needs no `.env` files to build a working image.
 
+## Sizing
+
+Both stacks run the defaults in `__main__.py`, 1 vCPU and 4 GB.
+
+| Setting | Value | Why |
+|---|---|---|
+| CPU | 1 vCPU | From 2026-11-07 to 2026-12-11, prod's task, then 2 vCPU, averaged 0.25 % of its CPU (ECS's `CPUUtilization`). Its busiest minutes were task starts, at up to 35 %; the busiest from use, two dataset uploads of about 11,100 and 3,400 reactions and their validation, reached 17.7 %. No minute held a full core, which reads 50 % at 2 vCPU. |
+| Memory | 4 GB | Over the same period the task used at most 546 MiB. In early October 2026, uploading a 50,688-reaction dataset twice and downloading it in every format while it validated peaked at 1.9 GiB ([#51](https://github.com/open-reaction-database/ord-infrastructure/pull/51)). |
+
+Size up to 2 vCPU, which Fargate pairs with 4 GB or more, when `CPUUtilization` holds
+near 100 % for minutes at a time: a validation then holds the only core, and nginx and
+the other uvicorn workers share it. In the 30 days before 2026-10-04, validations held a
+core for three to four minutes at a time, 23 hours in all
+([#41](https://github.com/open-reaction-database/ord-infrastructure/pull/41)).
+
 ## Redirect from app.open-reaction-database.org
 
 Prod answers `app.open-reaction-database.org` with a permanent (301) redirect to the

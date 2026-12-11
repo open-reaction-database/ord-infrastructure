@@ -41,12 +41,11 @@ if enforce_clean is None:
 # Prod's target group gets a generated name; other environments name theirs after the
 # subdomain.
 name_prefix = None if subdomain == "editor" else subdomain
-# Fargate task size. A dataset validation holds one core for minutes at a time, so prod's
-# 2 vCPU keep a core free for requests. 4 GB is the least memory Fargate pairs with 2 vCPU.
-# ord-app streams downloads, and at this size it peaked at 1.9 GiB uploading a
-# 50,688-reaction dataset twice, then downloading it in every format while it validated.
-# Staging uses the same size.
-cpu = config.get_int("cpu") or 2048
+# Fargate task size. One vCPU serves nginx, the uvicorn workers, and a dataset validation
+# in progress together. Memory leaves room to upload and download a large dataset while it
+# validates. The README's Sizing section gives the measurements. Staging uses the same
+# size.
+cpu = config.get_int("cpu") or 1024
 memory = config.get_int("memory") or 4096
 # Days CloudWatch keeps each event the container writes to stdout or stderr.
 log_retention_days = 90
